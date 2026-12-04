@@ -1,0 +1,153 @@
+# ==============================================================================
+# قالب مانیفست استخراج اتمیک فصل — _pipeline/manifest.yaml (UMKO v2.0 Web-First)
+# ورودی مستقیم `./scripts/garden scaffold` و `./scripts/garden context-packet`
+# ==============================================================================
+
+schema_version: "2.0.0"
+course_slug: "abstract-algebra-and-matrices"
+course_title_fa: "مبانی جبر مجرد و ماتریس‌ها"
+chapter_id: "ch02-groups"
+chapter_title_fa: "فصل دوم: گروه‌ها و قضیه لاگرانژ"
+chapter_folder: "ch02-groups"
+source_profile: "lecture_notes" # lecture_notes | textbook | exam_mcq_707 | olympiad | computational_cs
+theory_scope: "algebraic-structures-theory"
+instructor: "دکتر علیرضا علائیان"
+source_prefix: "alaeian-algebra#Ch2"
+raw_source_file: "_raw/ch02/متن-پاکسازی-شده.md"
+
+# --- ۰. فرض‌های پنهان و سراسری فصل (Standing Assumptions) ---
+standing_assumptions:
+  - "در تمام این فصل، عمل دوتایی گروه به‌صورت انتزاعی * نوشته می‌شود مگر خلاف آن صریحاً ذکر شود."
+
+# --- ۱. نقشهٔ پوشش ۱۰۰٪ قطعه‌های منبع خام ---
+# action: extract | merge_into | reuse_core | skip
+# entity_resolution: IDENTICAL_MERGE | EQUIVALENT_VARIANT | STRICT_SPECIALIZATION | DISTINCT_HOMONYM
+coverage_map:
+  - chunk: "P01-B1"
+    action: "extract"
+    target_slug: "group"
+  - chunk: "P01-B2"
+    action: "merge_into"
+    target_slug: "group"
+    reason: "تبصرهٔ کوتاه دربارهٔ نمادگذاری جمعی/ضربی؛ ادغام در تعریف گروه"
+  - chunk: "P02-B1"
+    action: "reuse_core"
+    target_slug: "binary-operation"
+    entity_resolution: "IDENTICAL_MERGE"
+    reason: "موجود در فصل اول / هستهٔ مشترک سایت"
+  - chunk: "P02-B4"
+    action: "skip"
+    reason: "تذکر کلاسی غیرعلمی دربارهٔ تاریخ آزمون"
+
+# --- ۲. فهرست اتم‌های تولیدی (فایل‌ها با نام دقیق <slug>.md ساخته می‌شوند) ---
+atoms:
+  - uid: "MK-020001"
+    slug: "group"
+    title_fa: "تعریف گروه"
+    title_en: "Group"
+    kind: "concept"
+    subtype: "structure"
+    template: "BP-01"
+    wave: 1
+    origin: "source" # source | synthesis | bridge_prereq
+    source_chunks: ["P01-B1", "P01-B2"]
+    verbatim_source: "گروه مجموعه‌ای ناتهی همراه با عمل دوتایی شرکت‌پذیر دارای عضو همانی و وارون است."
+    canonical_anchor: "definition"
+    verification_tier: "L0_schema"
+    msc_primary: "20-01"
+    level: "L3_undergrad_core"
+    tracks: ["pure_university"]
+    rel_extends:
+      - "semigroup"
+    rel_depends_def:
+      - slug: "binary-operation"
+        provenance: "deterministic_ref"
+      - "identity-element"
+      - "inverse-element"
+
+  - uid: "MK-020002"
+    slug: "lagrange-theorem"
+    title_fa: "قضیه لاگرانژ"
+    title_en: "Lagrange's Theorem"
+    kind: "assertion"
+    subtype: "theorem"
+    template: "BP-03"
+    wave: 2
+    origin: "source"
+    source_chunks: ["P18-B1"]
+    canonical_anchor: "statement"
+    msc_primary: "20D05"
+    level: "L3_undergrad_core"
+    tracks: ["pure_university", "konkur_arshad"]
+    rel_depends_sig:
+      - "finite-group"
+      - "subgroup"
+    rel_requires:
+      - "right-and-left-cosets"
+
+  - uid: "MK-020003"
+    slug: "proof-lagrange-theorem"
+    title_fa: "اثبات قضیه لاگرانژ"
+    title_en: "Proof of Lagrange's Theorem"
+    kind: "proof"
+    subtype: "rigorous"
+    template: "BP-04"
+    wave: 3
+    origin: "source"
+    source_chunks: ["P18-B2", "P19-B1"]
+    msc_primary: "20D05"
+    level: "L3_undergrad_core"
+    tracks: ["pure_university"]
+    rel_proves:
+      - "lagrange-theorem"
+    rel_depends_proof:
+      - "coset-partition-theorem"
+
+  - uid: "MK-020004"
+    slug: "counterexample-converse-lagrange-a4"
+    title_fa: "مثال نقض عکس قضیه لاگرانژ در گروه متناوب A4"
+    title_en: "Counterexample to Converse of Lagrange's Theorem in A4"
+    kind: "counterexample"
+    subtype: "converse_failure"
+    ce_role: "pivotal_bridging"
+    template: "BP-06"
+    wave: 3
+    origin: "synthesis"
+    source_chunks: []
+    canonical_anchor: "counterexample"
+    msc_primary: "20D05"
+    level: "L3_undergrad_core"
+    tracks: ["pure_university", "olympiad"]
+    rel_refutes:
+      - slug: "lagrange-theorem"
+        condition: "converse"
+
+  - uid: "MK-020090"
+    slug: "ch02-groups-handout"
+    title_fa: "درسنامه و نقشه راه فصل دوم: گروه‌ها"
+    title_en: "Chapter 2 Handout: Groups"
+    kind: "collection"
+    subtype: "chapter_handout"
+    template: "BP-16"
+    wave: 6
+    origin: "synthesis"
+    source_chunks: []
+    msc_primary: "20-01"
+    level: "L3_undergrad_core"
+    tracks: ["pure_university"]
+
+  - uid: "MK-020091"
+    slug: "ch02-groups-cheatsheet"
+    title_fa: "جمع‌بندی و آمادگی فوری امتحان فصل دوم: گروه‌ها"
+    title_en: "Chapter 2 Exam Cheat Sheet: Groups"
+    kind: "collection"
+    subtype: "chapter_handout"
+    template: "BP-26"
+    wave: 6
+    origin: "synthesis"
+    source_chunks: []
+    msc_primary: "20-01"
+    level: "L3_undergrad_core"
+    tracks: ["pure_university", "konkur_arshad"]
+    rel_is_part_of:
+      - "ch02-groups-handout"

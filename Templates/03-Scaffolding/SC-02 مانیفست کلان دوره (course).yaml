@@ -1,0 +1,47 @@
+# ==============================================================================
+# قالب مانیفست کلان دوره — course.yaml (استاندارد UMKO v2.0 Web-First)
+# منبع واحد سایدبار، صفحهٔ فرود دوره، دکمه‌های قبلی/بعدی و garden export-tex
+# ==============================================================================
+
+schema_version: "2.0.0"
+course_slug: "abstract-algebra-and-matrices"
+title_fa: "مبانی جبر مجرد و ماتریس‌ها"
+title_en: "Foundations of Abstract Algebra and Matrices"
+theory_scope: "algebraic-structures-theory"
+instructor: "دکتر علیرضا علائیان"
+overview: "course-overview" # اختیاری: slug یادداشت معرفی کلان دوره (SC-04)
+
+exclude:
+  - "README.md"
+  - "LICENSE"
+
+chapters:
+  - id: "ch01-semigroups"
+    title_fa: "فصل اول: نیم‌گروه‌ها و مونوئیدها"
+    handout: "ch01-semigroups-handout"
+    cheatsheet: "ch01-semigroups-cheatsheet"
+    atoms:
+      - "binary-operation"
+      - "semigroup"
+      - "monoid"
+
+  - id: "ch02-groups"
+    title_fa: "فصل دوم: گروه‌ها و قضیه لاگرانژ"
+    handout: "ch02-groups-handout"
+    cheatsheet: "ch02-groups-cheatsheet"
+    atoms:
+      - "group"
+      - "subgroup"
+      - "lagrange-theorem"
+      - "proof-lagrange-theorem"
+      - "counterexample-converse-lagrange-a4"
+      - "lab-dihedral-symmetries"
+      - "kernel-cayley-tables"
+
+learning_paths:
+  pure_university:
+    - "ch01-semigroups"
+    - "ch02-groups"
+  exam_cram:
+    - "ch01-semigroups-cheatsheet"
+    - "ch02-groups-cheatsheet"
