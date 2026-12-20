@@ -111,7 +111,8 @@ tags:
 | :--- | :--- |
 | `bounds` | آرایهٔ `[xmin, xmax, ymin, ymax]` (اعداد متناهی با نسبت ترجیحی ۵:۳) |
 | `equalAxes` | `true` برای قفل مقیاس محورهای $x$ و $y$ (الزامی برای دایره/مکان هندسی) |
-| `posterState` | نقشهٔ مقدار پارامترها (`{ a: 1, n: 4 }`) برای پوستر استاتیک وب و PDF *(پشتیبانی از `pdfStates` چندقابی در نقشهٔ راه PDF)* |
+| `posterState` | نقشهٔ مقدار پارامترها (`{ a: 1, n: 4 }`) برای پوستر استاتیک وب و کارت `/labs` |
+| `pdfStates` | آرایهٔ ۲ تا ۴ قاب کلیدی (`{ label, set: { ... } }`) که به‌صورت نوار افقی چندقابی در PDF (`visuallabbox`) رندر می‌شوند |
 | `watch` | فهرست متغیرهایی که برای `readouts` و `missions` پایش می‌شوند |
 | `controls` | فهرست کنترل‌های HTML (`type`: `slider` با `ticks`/`play`/`playIntervalMs: 250..4000`، `segmented`، `toggle`، `number`؛ به‌همراه `name`، `label`، `min`، `max`، `step`، `default`، `visibleWhen`) |
 | `readouts` | کارت‌های محاسباتی زنده: `label`، `formula` (پشتیبانی از `{expr:.2f}` و `{expr:d}`) یا `cases: [{ when, value, text }]`، به‌همراه `vars`، `unit`، `accent: "#hex"`، `visibleWhen` |
@@ -263,13 +264,11 @@ explain:
 
 ---
 
-## ۳. موتور `MathPlot` (فعال) و نقشهٔ راه `Microlab` / `Mafs` / `JSXGraph`
+## ۳. موتورهای `MathPlot v2` و `Microlab` (فعال در تولید)
 
-* **بلوک ```` ```mathplot ```` (فعال در تولید):** همان طرحوارهٔ `controls`، `readouts`، `presets`، `poe`، `missions`، `bounds` و `explain` را با لیست‌های اعلانی `plots`، `points`، `segments` و `intervals` پشتیبانی می‌کند و با همان لینتر `lintGeoGebraBlocks` بررسی می‌شود. ایده‌آل برای محور حقیقی، پوشش باز، دونیم‌کردن و نمودارهای ۲بعدی سبک.
-* **در نقشهٔ راه:**
-  * **MathPlot v2:** نقاط قابل کشیدن مستقیم (`draggable`), برچسب‌های KaTeX روی نمودار و خروجی برداری SVG مستقیم برای PDF.
-  * **Microlab (React + SVG):** ویجت‌های گسسته و الگوریتمی مانند نمودار ون، ثلث میانی کانتور، هتل هیلبرت و کاشی‌کاری ترومینو.
-  * **Mafs / JSXGraph:** گزینه‌های مکمل سبک برای هندسه و ODE.
+* **بلوک ```` ```mathplot ```` (SVG + KaTeX بومی):** همان طرحوارهٔ `controls`، `readouts`، `presets`، `poe`، `missions`، `bounds`، `pdfStates` و `explain` را با لیست‌های اعلانی `plots` (دکارتی و پارامتری با `fill`)، `regions`، `intervals`، `segments`، `points` (با `draggable` ماوس/لمس/کیبورد)، `labels` (با رندر KaTeX روی بوم) و حلقه‌های اعلانی `repeat` (سقف ۶۴ تکرار) پشتیبانی می‌کند.
+* **بلوک ```` ```microlab ```` (ویجت‌های اختصاصی گسسته و ترکیبیاتی):** با کلید `widget` یکی از ۴ ویجت بومی `venn` (کاوش نواحی ون)، `cantor` (مراحل $E_0\dots E_5$ با بسط مبنای سه)، `tromino` (کاشی‌کاری بازگشتی با کلیک روی هر خانهٔ صفحهٔ $2^n \times 2^n$) و `cantor-zigzag` (زیگزاگ $\mathbb{Q}^+$ + پرتوهای تکراری + حالت هتل هیلبرت) را اجرا می‌کند.
+* هر دو موتور با همان لینتر `lintGeoGebraBlocks` و کامپایلر پوستر ۳۰۰ DPI (`garden compile-labs`) راستی‌آزمایی می‌شوند.
 
 ---
 
