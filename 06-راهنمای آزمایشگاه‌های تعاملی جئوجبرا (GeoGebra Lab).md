@@ -5,15 +5,16 @@ subtype: "structure"
 slug: "geogebra-lab-guide"
 status: "canonical"
 schema_version: "2.0.0"
-title_fa: "راهنمای آزمایشگاه‌های تعاملی: GeoGebra، Mafs، JSXGraph و Pyodide"
-title_en: "Interactive Labs Specification: GeoGebra, Mafs, JSXGraph, and Pyodide"
+title_fa: "راهنمای آزمایشگاه‌های تعاملی: GeoGebra، MathPlot، Microlab و Pyodide"
+title_en: "Interactive Labs Specification: GeoGebra, MathPlot, Microlab, and Pyodide"
 aliases:
   - "راهنمای جئوجبرا"
   - "راهنمای آزمایشگاه‌های تعاملی"
+  - "راهنمای MathPlot"
   - "راهنمای نوت‌بوک ژوپیتر"
   - "Interactive Labs Guide"
-slogan_fa: "استاندارد آزمایشگاه‌های تعاملی وب (GeoGebra با ۱۰ قانون طلایی و .lab.json، Mafs، JSXGraph، کنترل زندهٔ متن با :param و اجرای Pyodide)."
-slogan_en: "Web-native interactive labs specification: GeoGebra (10 golden rules + .lab.json), Mafs, JSXGraph, :param text bindings, and Pyodide."
+slogan_fa: "استاندارد تجربه‌آزمودهٔ آزمایشگاه‌های تعاملی وب: GeoGebra خودمیزبان (۱۶ قانون طلایی و garden compile-labs)، MathPlot بومی، طرحوارهٔ کامل YAML و قواعد BiDi."
+slogan_en: "Battle-tested interactive labs spec: self-hosted GeoGebra (16 golden rules + garden compile-labs), native MathPlot, full YAML schema, and BiDi safety."
 msc_primary: "97G80"
 tracks:
   - "pure_university"
@@ -28,7 +29,7 @@ dok: 2
 authors:
   - "human:arsalan-dalvand"
 created: 2026-11-19T21:30:00Z
-updated: 2026-12-03T16:00:00Z
+updated: 2026-12-20T17:30:00Z
 rel_requires:
   - "atomic-principles"
   - "mermaid-diagrams"
@@ -36,103 +37,243 @@ rel_requires:
 tags:
   - شیوه‌نامه
   - جئوجبرا
-  - Mafs
-  - JSXGraph
+  - MathPlot
+  - Microlab
   - Pyodide
+  - compile_labs
 ---
 
-:::abstract[چهار ستون آزمایشگاه‌های تعاملی و اصل آموزشی POE ($g = 0.98$)]
-پایگاه دانش برای دستیابی به برترین تجربهٔ بصری و محاسباتی در وب، چهار ابزار مکمل را به‌طور بومی در اختیار نویسندگان می‌گذارد: (۱) **GeoGebra `web3d` محلی** برای آزمایشگاه‌های جامع ۲بعدی/۳بعدی، هندسه و CAS با دکمهٔ Play (`ggb_play_button: true`)؛ (۲) **جزایر فوق‌سبک `Mafs` و `JSXGraph`** برای نمودارهای سریع درون‌متنی و چیدمان دوتایی چسبان `::::split`؛ (۳) **پیوند زندهٔ متن به پارامترها (`:param`)** به سبک *Distill.pub / Mathigon*؛ و (۴) **سندباکس زندهٔ پایتون (`Pyodide 314.x`)** برای `python runnable` و نوت‌بوک‌های `.ipynb`.
-هر آزمایشگاه باید بر مدار **«پیش‌بینی $\leftarrow$ مشاهده $\leftarrow$ تبیین (POE)»** طراحی شود (حداکثر ۲ تا ۳ اسلایدر کلیدی در نمای اولیه، بارگذاری Click-to-Launch و قفل نرم پیش‌بینی پیش از دستکاری، همراه با گزینهٔ رد شدن برای مرور).
+:::abstract[معماری آزمایشگاه‌های تعاملی و چرخهٔ POE ($g = 0.98$)]
+پایگاه دانش برای بیشترین کیفیت آموزشی و پایداری در وب‌سایت و PDF، از سه لایهٔ تعاملی مکمل (به‌همراه سندباکس پایتون در نقشهٔ راه) بهره می‌برد:
+1. **MathPlot بومی (SVG + KaTeX):** موتور سبک و فوری در تم روشن/تیره برای بازه‌ها، سوپریمم/اینفیمم، $\varepsilon$–$N$/$\varepsilon$–$\delta$ و نمودارهای ۲بعدی.
+2. **GeoGebra `web3d` خودمیزبان (`ggb.<domain>`):** برای هندسهٔ پیوستهٔ قابل کشیدن، مکان هندسی مختلط، رویه‌های ۳بعدی و CAS با بارگذاری Click-to-Launch (`ggb_play_button: true`) و گیت کامپایلر واقعی `garden compile-labs`.
+3. **Microlab (React + SVG — نقشهٔ راه):** برای ساختارهای گسسته، ترکیبیاتی و پرمتن فارسی (مانند نمودار ون، کانتور و ترومینو).
+
+انتخاب بین این موتورها تابع ماتریس [[mermaid-diagrams]] است. هر آزمایشگاه بر مدار **«پیش‌بینی $\leftarrow$ مشاهده $\leftarrow$ تبیین (POE)»** طراحی می‌شود؛ پس از ثبت پیش‌بینی یا رد کردن در حالت مرور (`dismissAsReview`)، نوار POE به‌صورت خودکار فشرده می‌شود تا تمرکز روی نمودار باقی بماند.
 :::
 
 ---
 
-## ۱. اتصال زندهٔ متن به اسلایدرهای آزمایشگاه (`:param` و `::::split`)
+## ۱. اتصال زندهٔ متن به آزمایشگاه (`:param` و `::::split`)
 
-به‌جای جدا کردن متن توضیحی از نمودار، به هر بلوک آزمایشگاه یک `id` بدهید (مثلاً `id: "span-3d"`) و در متن کنار آن (ترجیحاً درون `::::split{ratio="55:45" sticky="left"}`) از دایرکتیو درون‌خطی `:param` استفاده کنید:
+به هر بلوک آزمایشگاه یک `id` یکتا بدهید (مثلاً `id: "lab-parabola"`) و در متن راهنمای کنار آن از چیدمان واکنش‌گرای `::::split{ratio="35:65" sticky="left"}` همراه با دایرکتیو درون‌خطی `:param` استفاده کنید:
+
+* **رفتار واکنش‌گرا (Container Query):** در عرض اصلی `.workspace-main >= 960px`، متن راهنما ۳۵٪ و آزمایشگاه ۶۵٪ عرض را به‌صورت چسبان (`sticky`) می‌گیرند؛ در عرض‌های کمتر از `960px` دو ستون به‌طور خودکار عمودی و تمام‌عرض می‌شوند تا اسلایدرها هرگز سرریز نشوند.
+* **پشتیبانی متوازن از براکت و فرمول:** استخراج‌کنندهٔ دایرکتیو `:param` (با صفات `lab="..."` و `set="..."`) از بازه‌های تودرتو مثل `[0, 1]` و فرمول `$...$` درون برچسب `[...]` به‌طور کامل پشتیبانی می‌کند:
 
 ```markdown
-با تنظیم :param[روی محور اول]{lab="span-3d" set="k1=1,k2=0"} بردار حاصل دقیقاً هم‌راستای $u$ می‌شود؛
-اما با :param[ترکیب خطی دلخواه]{lab="span-3d" set="k1=1.5,k2=-1"} مشاهده می‌کنید بردار قرمز همچنان روی صفحهٔ آبی می‌ماند.
+با تنظیم :param[حالت مثبت $a = 1$]{lab="lab-parabola" set="a=1"} دهانهٔ سهمی رو به بالا است؛
+اما با :param[حالت مرزی $a = 0$]{lab="lab-parabola" set="a=0"} منحنی به خط $y = 0$ فرو می‌کاهد.
 ```
 
-با کلیک دانشجو روی عبارت رنگی، وب‌سایت مقادیر `k1` و `k2` را نرم روی همان آزمایشگاه GeoGebra، Mafs یا JSXGraph اعمال می‌کند و اگر آزمایشگاه هنوز بارگذاری نشده باشد، ابتدا آن را فعال می‌نماید.
+با کلیک دانشجو روی عبارت رنگی، مقادیر `set` نرم روی همان آزمایشگاه GeoGebra یا MathPlot اعمال می‌شوند و اگر آزمایشگاه هنوز بارگذاری نشده باشد، ابتدا آن را فعال می‌نماید.
 
 ---
 
-## ۲. آزمایشگاه‌های جئوجبرا (GeoGebra Lab)
+## ۲. آزمایشگاه‌های جئوجبرا (GeoGebra Lab — مشخصات کامل تولید)
 
-### الف) قواعد ساختاری و سقف‌های مهندسی
+### الف) سقف‌های مهندسی و پیش‌فرض‌های الزامی UI
 
-1. **صرفاً YAML خالص درون ```` ```geogebra ```` یا ```` ```ggb ````:** هرگز `<iframe>` یا `<script>` خام ننویسید.
-2. **حذف کلیدهای خالی:** کلیدهای اختیاریِ بدون مقدار (`filename` یا `materialId`) باید به‌طور کامل حذف شوند. برای فایل `.ggb` در `assets/ggb/`، فقط نام فایل خالص (`filename: "calc1-gradient-3d.ggb"`) بنویسید.
-3. **سقف‌ها:** `width` بین `200` تا `1600`، `height` بین `200` تا `1000`، حداکثر **۱۰۰ دستور** در `commands`، سقف حجم `.ggb` برابر **۵ مگابایت**، و ترجیحاً **۱ تا ۳ آزمایشگاه متمرکز** در هر صفحه.
-4. **متن `caption` و `explain`:** برای هر مدل، عنوان گویا (با پشتیبانی از KaTeX درون‌خطی) و ۲ تا ۴ نکتهٔ راهنمای مشاهده بنویسید.
+* **صرفاً YAML خالص درون ```` ```geogebra ```` یا ```` ```ggb ````:** هرگز `<iframe>` یا `<script>` خام ننویسید. برای فایل `.ggb` در `assets/ggb/`، فقط نام فایل خالص (`filename: "calc1-gradient-3d.ggb"`) ثبت شود.
+* **نسبت ابعاد دقیق ۵:۳:** پیش‌فرض استاندارد `width: 800` و `height: 480` است؛ محدودهٔ `bounds: [xmin, xmax, ymin, ymax]` نیز باید با نسبت ۵:۳ هم‌خوان باشد (مگر آنکه `equalAxes: true` برای نمایش دایره‌ها/مربع‌ها نسبت واقعی واحدها را الزام کند).
+* **سقف‌های اعتبارسنجی پارسر (`obsidian-plugins.mjs`):**
+  * `width`: `200..1600` | `height`: `200..1000`
+  * `commands`: حداکثر **۲۲۰ دستور** (هر دستور حداکثر ۲۰۰۰ کاراکتر)
+  * `controls`: ≤ ۲۴ | `readouts`: ≤ ۱۶ | `presets`: ≤ ۲۴ | `missions`: ≤ ۱۲ | `explain`: ≤ ۱۲۰ | `watch`: ≤ ۴۰
+  * حجم فایل `.ggb`: حداکثر **۵ مگابایت**
+* **پیش‌فرض‌های الزامی UI (تجربه‌آزموده روی سرور زنده):**
+  * `language: "en"` *(الزامی برای جلوگیری از خطای ترجمهٔ نام دستورات در هستهٔ GeoGebra؛ متن‌های فارسی دانشجو در `caption`، `controls`، `readouts`، `presets`، `poe` و `explain` قرار می‌گیرند).*
+  * `showToolBar: false`، `showAlgebraInput: false`، `showResetIcon: false`، **`showZoomButtons: false`** *(دکمه‌های شناور زوم در گوشهٔ پایین راست روی نمودار و برچسب‌ها می‌افتادند)*، `showCanvasSliders: false` و `preventFocus: true`.
+  * `equalAxes: true` برای دایره‌ها، مربع‌ها، زوایا و مکان‌های هندسی تا دایره بیضی دیده نشود.
 
-### ب) ده قانون طلایی کدهای ۱۰۰٪ بدون خطا در GeoGebra
+### ب) ۱۶ قانون طلایی تجربه‌آزموده در GeoGebra HTML5
 
-1. نام دستورات دقیقاً **PascalCase** باشد (`Intersect`، `Derivative`، `Integral`، `Slider`، `SetColor`، `ZoomIn`).
+1. نام دستورات دقیقاً **PascalCase** باشد (`Intersect`، `Derivative`، `Integral`، `Slider`، `SetColor`، `ZoomIn`، `ShowAxes`، `ShowGrid` — `GGB-007`).
 2. تمام سطرهای `commands` در گیومهٔ دوتایی باشند (`- "eq1: x^2 + y^2 = 25"`).
-3. ترتیب وابستگی خط‌به‌خط رعایت شود (اشیاء پایه و اسلایدرها پیش از اشیاء وابسته).
-4. `appName` با بُعد تطابق داشته باشد (`3d` برای `Sphere`/`Plane`/`Surface`، `graphing` برای توابع، `geometry` یا `suite` برای هندسهٔ مسطحه، `classic` برای CAS همه‌کاره).
-5. صرفاً اسکریپت خالص جئوجبرا بنویسید (بدون JS، پایتون یا `\frac` لاتک).
+3. ترتیب وابستگی خط‌به‌خط رعایت شود (اسلایدرها و اشیاء پایه پیش از اشیاء وابسته).
+4. `appName` با نوع ترسیم تطابق داشته باشد (`3d` برای `Sphere`/`Plane`/`Surface`، **`geometry`** برای ترکیب منحنی‌ها و `Segment(...)`، `classic` برای CAS همه‌کاره).
+5. صرفاً اسکریپت خالص جئوجبرا بنویسید (بدون JS، پایتون یا `\frac` لاتک بیرون `Text(...)`).
 6. ضرب متغیرها را صریح با `*` بنویسید (`2*a*x + b`).
-7. نام دستورات حتی با `language: fa` همیشه انگلیسی رسمی باشد.
+7. مقدار `language: "en"` بگذارید و نام دستورات را همیشه انگلیسی رسمی بنویسید.
 8. شمارهٔ تقاطع‌های چندگانه را صریح بدهید (`P_1 = Intersect(f, g, 1)`).
-9. دوربین را با `ZoomIn(minX, minY, maxX, maxY)` کادربندی کنید.
+9. دوربین را با `bounds: [xmin, xmax, ymin, ymax]` هم‌نسبت با ۵:۳ کادربندی کنید.
 10. خطوط کمکی را با `SetLineStyle(h, 1)` متمایز و نقاط پایه را با `SetFixed(O, true)` قفل کنید.
+11. **تلهٔ بردارشدن نقاط حروف کوچک (`GGB-009` / `vector_trap`):** دستور `p = (x, y)` با حرف کوچک در GeoGebra به‌جای نقطه، **بردار از مبدأ** می‌سازد! نام تمام نقاط باید با حرف بزرگ شروع شود (`P`, `HeadPt`, `SupPt`, `Z`) و فقط بردارهای واقعی با پیشوند `vec` یا `v_` نام‌گذاری شوند.
+12. **ممنوعیت متغیرهای رزروشدهٔ محورها (`GGB-007`):** هرگز اسلایدر را `x`، `y` یا `z` ننامید (با مختصات محورها تداخل یا تغییرنام خاموش رخ می‌دهد)؛ از `x0`، `y0`، `eps`، `k`، `n` استفاده کنید.
+13. **انتخاب `geometry` به‌جای `graphing` برای ترسیم‌های ترکیبی:** حالت `graphing` دستور `Segment(...)` را رد می‌کند؛ برای نمودارهای ۲بعدی شامل پاره‌خط، دایره و منحنی، همیشه از `appName: geometry` به همراه `ShowAxes(true)` و `ShowGrid(true)` استفاده کنید.
+14. **ممنوعیت `Polygon` با رئوس پویا و گارد تقسیم بر صفر (`GGB-RT-UNDEF`):** به‌جای `Polygon` با رئوس متغیر (که در تغییرات اسلایدر `undefined` می‌شود)، از ناحیهٔ نامساوی (`epsBand: (x >= a) && (x <= b)`) استفاده کنید. تمام عبارات دارای تکینگی (مانند `1 / (1 - k^2)`) باید زیر تمام `presets` و کران‌های اسلایدر با `If(abs(k - 1) > 0.01, ..., 0)` ایمن شوند.
+15. **مخفی‌سازی اسلایدرهای بومی روی بوم:** هر اسلایدر که توسط `controls` در دِک کنترل HTML مدیریت می‌شود، باید با `SetVisibleInView(a, 1, false)` از بوم گرافیکی پنهان شود تا دو اسلایدر هم‌زمان روی شکل نیفتند.
+16. **هندسهٔ برچسب‌های `Text(...)` (لنگر بالا-چپ) و فرار تک‌کوتیشن YAML:** دستور `Text(str, (x, y), false, true)` در گوشهٔ **بالا-چپ `(x, y)`** لنگر می‌اندازد و حدود `0.18..0.28` واحد به پایین امتداد می‌یابد (برای عملگرهای بلند مانند `\bigcup` از `\textstyle\bigcup` استفاده کنید). برچسب خودکار نقاط شلوغ را خاموش کنید (`ShowLabel(P, false)`) و متن‌ها را در فضای باز یا حاشیهٔ راست با خط راهنمای نقطه‌چین بگذارید. علامت پریم `x'` در رشتهٔ تک‌کوتیشن YAML (`'...'`) باید به‌صورت `x''` نوشته شود.
 
-### ج) کلیدهای مجاز YAML و نمونهٔ استاندارد
+### ج) طرحوارهٔ کامل YAML آزمایشگاه تعاملی + قواعد BiDi
 
-```yaml
-id: "span-3d"              # اختیاری: شناسه برای اتصال دایرکتیو :param
-appName: "3d"              # graphing | geometry | 3d | suite | classic | evaluator | scientific | notes
-# filename: "span-3d.ggb"  # فقط در صورت استفاده از فایل .ggb در assets/ggb/
+| کلید | نقش و ساختار مجاز |
+| :--- | :--- |
+| `bounds` | آرایهٔ `[xmin, xmax, ymin, ymax]` (اعداد متناهی با نسبت ترجیحی ۵:۳) |
+| `equalAxes` | `true` برای قفل مقیاس محورهای $x$ و $y$ (الزامی برای دایره/مکان هندسی) |
+| `posterState` | نقشهٔ مقدار پارامترها (`{ a: 1, n: 4 }`) برای پوستر استاتیک وب و PDF *(پشتیبانی از `pdfStates` چندقابی در نقشهٔ راه PDF)* |
+| `watch` | فهرست متغیرهایی که برای `readouts` و `missions` پایش می‌شوند |
+| `controls` | فهرست کنترل‌های HTML (`type`: `slider` با `ticks`/`play`/`playIntervalMs: 250..4000`، `segmented`، `toggle`، `number`؛ به‌همراه `name`، `label`، `min`، `max`، `step`، `default`، `visibleWhen`) |
+| `readouts` | کارت‌های محاسباتی زنده: `label`، `formula` (پشتیبانی از `{expr:.2f}` و `{expr:d}`) یا `cases: [{ when, value, text }]`، به‌همراه `vars`، `unit`، `accent: "#hex"`، `visibleWhen` |
+| `presets` | دکمه‌های وضعیت آماده: `{ id, label, set: { ... }, note }` |
+| `poe` | پرسش پیش‌بینی پیش از باز شدن کنترل‌ها: `{ prompt, type: "choice"\|"number", expected, tolerance, options, revealNote }` |
+| `missions` | چالش‌های اکتشافی خودسنج: `{ id, title, prompt, check, success }` |
+| `explain` | آرایه‌ای از رشته‌ها یا آبجکت‌های ساختاریافته `{ text, color: "#hex", style: "dot"\|"line"\|"dashed"\|"square", tag, when, set }` |
+
+:::warning[قواعد BiDi در `caption`، `explain` و `readouts` (`GGB-008`)]
+* تمام عبارات ریاضی (توان‌ها مثل `x^2`، معادلات مثل `k = 2*n`، سورها و توابع مثل `gcd(a,b)`) در `caption`، `explain` و `readouts` باید درون `$...$` باشند تا در محیط RTL وارونه نشوند.
+* در `readouts[].cases[].text` هرگز نیمه‌فرمول را با واژهٔ فارسی در یک رشته درهم نریزید:
+  * ✅ `'درون ناحیه ✓ ($x \in A, x \in B$)'`
+  * ❌ `'$x \in A \implies x \in$ نتیجه ✓'`
+:::
+
+#### نمونهٔ کامل و استاندارد (تأییدشده توسط لینتر `geogebra-lint.mjs`)
+
+```geogebra
+id: "lab-parabola"
+appName: geometry
 width: 800
 height: 480
-language: "fa"
+bounds: [-5, 5, -3, 3]
+equalAxes: true
+language: "en"
 showToolBar: false
-showAlgebraInput: true
-showResetIcon: true
-showZoomButtons: true
+showAlgebraInput: false
+showResetIcon: false
+showZoomButtons: false
+showCanvasSliders: false
 preventFocus: true
-transparentGraphics: false
+posterState:
+  a: 1
+
+watch:
+  - a
+
+controls:
+  - name: a
+    type: slider
+    label: 'ضریب دهانهٔ سهمی $a$'
+    min: -2
+    max: 2
+    step: 0.25
+    default: 1
+    ticks: [-2, -1, 0, 1, 2]
+    play: true
+    playIntervalMs: 600
+
+readouts:
+  - label: 'مقدار در $x = 1$'
+    vars: [a]
+    formula: '$f(1) = {a:.2f}$'
+    accent: "#2563eb"
+  - label: 'جهت تقعر'
+    vars: [a]
+    cases:
+      - when: "a > 0"
+        text: 'رو به بالا (محدب ✓)'
+      - when: "a < 0"
+        text: 'رو به پایین (مقعر)'
+      - when: "a == 0"
+        text: 'حالت خطی ($y = 0$)'
+
+presets:
+  - id: up
+    label: 'دهانه به بالا'
+    set: { a: 1 }
+    note: 'برای $a > 0$، رأس $(0, 0)$ کمینهٔ مطلق است.'
+  - id: flat
+    label: 'حالت مرزی $a = 0$'
+    set: { a: 0 }
+    note: 'سهمی به محور افقی فرو می‌کاهد.'
+
+poe:
+  prompt: 'اگر $a$ از $1$ به $-1$ تغییر کند، کمینهٔ سهمی چه می‌شود؟'
+  type: choice
+  expected: "flip"
+  options:
+    - value: "stay"
+      label: 'بدون تغییر می‌ماند'
+    - value: "flip"
+      label: 'به بیشینهٔ مطلق تبدیل می‌شود'
+  revealNote: 'تغییر علامت $a$ منحنی را نسبت به محور $x$ قرینه می‌کند.'
+
+missions:
+  - id: make-linear
+    title: 'یافتن حالت تباهیده'
+    prompt: 'مقدار $a$ را طوری تنظیم کن که نمودار به خط افقی تبدیل شود.'
+    check: "abs(a) < 0.01"
+    success: 'آفرین؛ در $a = 0$ سهمی به خط $y = 0$ تبدیل می‌شود.'
 
 commands:
-  - "O = (0, 0, 0)"
-  - "u = Vector(O, (2, 0, 1))"
-  - "v = Vector(O, (0, 2, 1))"
-  - "SpanPlane = Plane(O, u, v)"
-  - "k1 = Slider(-2, 2, 0.1)"
-  - "k2 = Slider(-2, 2, 0.1)"
-  - "SetValue(k1, 1)"
-  - "SetValue(k2, 1)"
-  - "w = k1 * u + k2 * v"
-  - "SetFixed(O, true)"
-  - "SetColor(u, \"#2563eb\")"
-  - "SetColor(v, \"#16a34a\")"
-  - "SetColor(w, \"#dc2626\")"
-  - "SetColor(SpanPlane, \"#93c5fd\")"
-  - "SetFilling(SpanPlane, 0.35)"
+  - "ShowAxes(true)"
+  - "ShowGrid(true)"
+  - "a = Slider(-2, 2, 0.25)"
+  - "SetValue(a, 1)"
+  - "SetVisibleInView(a, 1, false)"
+  - "f(x) = a * x^2"
+  - "SetColor(f, \"#2563eb\")"
+  - "SetLineThickness(f, 4)"
+  - "V = (0, 0)"
+  - "SetFixed(V, true)"
+  - "ShowLabel(V, false)"
+  - "lblV = Text(\"V(0, 0)\", (0.18, 0.35), false, true)"
 
-caption: 'تجسم زیرفضای $\operatorname{span}(u, v)$ به‌صورت صفحهٔ گذرنده از مبدأ در $\mathbb{R}^3$'
+caption: 'اثر ضریب $a$ بر جهت و دهانهٔ سهمی $f(x) = a x^2$'
 explain:
-  - 'با تغییر اسلایدرهای $k_1$ و $k_2$ ببینید بردار قرمز $w = k_1 u + k_2 v$ همواره روی صفحهٔ آبی می‌ماند.'
+  - text: 'منحنی $f(x) = a x^2$ متقارن نسبت به محور $y$ است.'
+    color: "#2563eb"
+    style: line
+    tag: 'سهمی'
+    set: { a: 1 }
+  - text: 'در نقطهٔ مرزی $a = 0$ تقعر از بین می‌رود.'
+    color: "#64748b"
+    style: dashed
+    tag: 'حالت مرزی'
+    when: "abs(a) < 0.01"
+    set: { a: 0 }
 ```
 
+### د) گیت کامپایلر پیش‌انتشار (`garden compile-labs`) و بازرسی بصری زنده
+
+پیش از انتشار هر تغییر در آزمایشگاه‌ها، دستور زیر بدون نیاز به سرور Astro یا دیتابیس اجرا می‌شود:
+
+```bash
+./scripts/garden compile-labs <vault-or-md> --no-cache --posters <dir>
+```
+
+این کامپایلر هر بلوک را درون **Chromium بی‌سر + کرنل واقعی GeoGebra** در ۵ گذر می‌سنجد: (۱) اجرای تک‌تک `commands` و کشف تله‌های نحو/بردار، (۲) کنترل `api.isDefined(obj)`، (۳) جاروب کامل روی همهٔ `presets`، دایرکتیوهای `:param`، کران‌های `min/default/max` کنترل‌ها و ارزیابی `readouts`/`missions`، (۴) بررسی غیرخالی بودن PNG (و نبود فروریختن نوار کناری)، و (۵) کش محتوایی `.garden-cache/ggb-compile.json` + تولید پوسترها.
+
+**کدهای رایج لینتر آزمایشگاه (`geogebra-lint.mjs` و کامپایلر):**
+
+| کد | شدت | معنی |
+| :---: | :---: | :--- |
+| `GGB-001` | `error` | خطای نحو YAML یا طرحواره در بلوک `geogebra`/`mathplot` |
+| `GGB-003` | `error` | عدم توازن پرانتز، کروشه یا گیومه در دستور |
+| `GGB-004` | `error` | شناسهٔ `id` تکراری در یک یادداشت |
+| `GGB-005` | `warning` | ارجاع `:param` به `lab` یا متغیر ناموجود |
+| `GGB-006` | `error`/`warning` | عبارت نامعتبر در `visibleWhen`، `when`، `check` یا `readouts[].formula` |
+| `GGB-007` | `error` | نام دستور با حرف کوچک یا استفاده از نام رزروشدهٔ محور (`x`/`y`/`z`) |
+| `GGB-008` | `warning` | ریاضی خام ASCII بیرون `$...$` در `caption` یا `explain` (خطر BiDi) |
+| `GGB-009` | `error` | نقطهٔ حروف کوچک `p = (x, y)` که به‌صورت بردار از مبدأ رسم می‌شود |
+| `GGB-RT-*` | `error` | خطای زمان اجرای کرنل GeoGebra (مثل `GGB-RT-UNDEF` بر اثر تقسیم بر صفر در یکی از `presets`) |
+
+:::danger[قانون ضد-کوری تست (Cross-Viewport Visual Verification)]
+عبور `garden compile-labs` با `0 errors, 0 warnings` شرط لازم است، نه کافی! همواره پوسترهای PNG تولیدشده و **صفحهٔ زندهٔ مرورگر** را در دو اندازهٔ **`1920×1080` و `1440×900`** و در **هر دو تم روشن و تیره** بررسی کنید تا از نبود هم‌پوشانی برچسب‌ها، نبود سرریز اسلایدرها در دِک کنترل و نمایش تمیز کارت‌های کاتالوگ `/labs` مطمئن شوید.
+:::
+
 ---
 
-## ۳. آزمایشگاه‌های فوق‌سبک `Mafs` و `JSXGraph`
+## ۳. موتور `MathPlot` (فعال) و نقشهٔ راه `Microlab` / `Mafs` / `JSXGraph`
 
-برای نمودارهای سریع ۲بعدی درون درسنامه‌ها و چیدمان `::::split` که به بارگذاری آنی (`< 100 KB`) و تطابق کامل با توکن‌های رنگی OKLCH روشن/تیره نیاز دارند:
-
-* **بلوک ```` ```mafs ````:** YAML اعلانی برای نمودار توابع، بردارها، تبدیل‌های خطی ۲بعدی و نقاط قابل کشیدن (`movablePoint`) با برچسب‌های KaTeX HTML Overlay.
-* **بلوک ```` ```jsxgraph ````:** کد اعلانی ایمن `JessieCode` (بدون اجرای جاوااسکریپت دلخواه) برای هندسهٔ اقلیدسی، مکان هندسی و میدان شیب ODE.
+* **بلوک ```` ```mathplot ```` (فعال در تولید):** همان طرحوارهٔ `controls`، `readouts`، `presets`، `poe`، `missions`، `bounds` و `explain` را با لیست‌های اعلانی `plots`، `points`، `segments` و `intervals` پشتیبانی می‌کند و با همان لینتر `lintGeoGebraBlocks` بررسی می‌شود. ایده‌آل برای محور حقیقی، پوشش باز، دونیم‌کردن و نمودارهای ۲بعدی سبک.
+* **در نقشهٔ راه:**
+  * **MathPlot v2:** نقاط قابل کشیدن مستقیم (`draggable`), برچسب‌های KaTeX روی نمودار و خروجی برداری SVG مستقیم برای PDF.
+  * **Microlab (React + SVG):** ویجت‌های گسسته و الگوریتمی مانند نمودار ون، ثلث میانی کانتور، هتل هیلبرت و کاشی‌کاری ترومینو.
+  * **Mafs / JSXGraph:** گزینه‌های مکمل سبک برای هندسه و ODE.
 
 ---
 
-## ۴. اجرای زندهٔ پایتون (Pyodide `314.x`: `python runnable` و `.ipynb`)
+## ۴. اجرای زندهٔ پایتون (Pyodide `314.x` — نقشهٔ راه)
 
 * **ایمنی تولید (`CVE-2026-59214`):** Pyodide صرفاً درون `<iframe>` روی زیردامنهٔ بدون کوکی (`sandbox.<domain>` با هدرهای `COOP`/`COEP`/`CORP` و آینهٔ محلی هرس‌شده) اجرا می‌شود، با توقف دوسطحی (`SIGINT` روی `SharedArrayBuffer` $\to$ پس از `1500ms` ری‌استارت Worker)، محدودسازی `stdout` و پاک‌سازی خروجی با `DOMPurify` و KaTeX (`trust: false`).
 * **بلوک ```` ```python runnable ````:** کوتاه (۵ تا ۳۰ خط)، ۱۰۰٪ خودبسنده (تمام `import`ها داخل همان بلوک)، وابسته صرفاً به بسته‌های آینهٔ محلی (`sympy`, `numpy`, `scipy`, `matplotlib`, `networkx`) و بدون دسترسی شبکه/فایل محلی؛ `garden lint` نحو آن را استاتیک با `ast.parse` چک می‌کند (`PY-001`).
@@ -145,4 +286,4 @@ explain:
 
 ## ۵. پروتکل `.lab.json` و اتصال به معلم سقراطی (`AG-UI`)
 
-هر آزمایشگاه `visual_lab` می‌تواند یک فایل قرارداد سبک JSON در `assets/ggb/<slug>.lab.json` (ثبت‌شده در `ggb_schema`) داشته باشد که فهرست سفید `interactive_params`، `observable_outputs` و `guided_experiments` را مشخص می‌کند تا معلم سقراطی با پیام‌های زیر ۲۰۰ توکن وضعیت آزمایشگاه را بخواند و مأموریت‌های اکتشافی بدهد (راستی‌آزمایی نهایی همیشه در سندباکس سروری `SymPy/Z3` انجام می‌شود).
+هر آزمایشگاه `visual_lab` می‌تواند یک فایل قرارداد سبک JSON در `assets/ggb/<slug>.lab.json` (ثبت‌شده در `ggb_schema`) داشته باشد که فهرست سفید `interactive_params`، `observable_outputs` و `guided_experiments` را مشخص می‌کند تا معلم سقراطی (در فاز ۵) با پیام‌های زیر ۲۰۰ توکن وضعیت آزمایشگاه را بخواند و مأموریت‌های اکتشافی بدهد (راستی‌آزمایی نهایی همیشه در سندباکس سروری `SymPy/Z3` انجام می‌شود).

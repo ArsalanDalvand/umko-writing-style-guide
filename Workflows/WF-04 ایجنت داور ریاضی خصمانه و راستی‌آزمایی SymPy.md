@@ -23,7 +23,7 @@ dok: 4
 authors:
   - "human:arsalan-dalvand"
 created: 2026-12-03T01:18:00Z
-updated: 2026-12-03T16:00:00Z
+updated: 2026-12-20T17:30:00Z
 rel_requires:
   - "notes-conversion-pipeline-roadmap"
   - "problem-solving-guide"
@@ -57,6 +57,7 @@ tags:
 4. ممیزی `quiz`، `:::quick-check`، شگردهای `BP-10` و دام‌های `BP-14`: مرز اعتبار شگردها، صحت ریاضی `feedback` و `pitfall_uid`.
 5. ممیزی ضد-لو-رفتن در `BP-11`: پله‌های `#tier-0` و `#tier-1` نام قضیه یا کلید را لو ندهند و `gate="reflective"` و تمرین تثبیت پلهٔ ۴ برقرار باشد.
 6. رده‌بندی `OSVerify` (`FATAL_INVALIDATES` / `MINOR_GAP` / `FALSE_ALARM`) + ریست تاریخچه پس از ۳ دور اصلاح + امضای `Fresh Critic` و ارتقای `verification_tier` (`L1_cas_checked` / `L2_osverify_passed`).
+7. ممیزی آزمایشگاه‌ها و نشت متادیتا (گیت‌های تجربه‌آزموده): اجرای `./scripts/garden compile-labs <course-dir> --no-cache` (`0 errors, 0 warnings` + بازرسی بصری پوسترهای PNG) و شکار هرگونه نشت متادیتا یا نحو داخلی (`is_constructive`، `#H1`، `#H2`، `:cloze`، `bqa-*`، `K_alpha`/`{x_n}` خام) در نثر و تیترها.
 
 ### قالب خروجی:
 جدول: `slug | حکم OSVerify | محل دقیق | شرح خطا + نتیجهٔ SymPy/Z3 | اصلاح دقیق پیشنهادی`

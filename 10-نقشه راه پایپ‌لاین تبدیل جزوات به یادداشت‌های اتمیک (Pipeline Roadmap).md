@@ -28,7 +28,7 @@ dok: 3
 authors:
   - "human:arsalan-dalvand"
 created: 2026-11-22T20:00:00Z
-updated: 2026-12-03T16:00:00Z
+updated: 2026-12-20T17:30:00Z
 rel_requires:
   - "styleguide-moc"
   - "atomic-principles"
@@ -43,7 +43,7 @@ tags:
 ---
 
 :::abstract[فلسفهٔ الگوریتم ۸ مرحله‌ای (Traceable, Wave-Ordered & Verified)]
-تبدیل جزوهٔ کلاسی، کتاب مرجع دانشگاهی، بانک تست کنکور یا منبع المپیادی به صدها یادداشت اتمیک وب-بومی بدون الگوریتم دروازه‌دار به چهار شکست منجر می‌شود: سرایت خطای OCR، افتادگی یا انفجار فایل‌های پوچ، پوسیدگی کانتکست (`Context Rot`) و نشت خطاهای ریاضی. این سند الگوریتم ۸ مرحله‌ای را همراه با **ابزارهای خط فرمان `./scripts/garden`** (`ingest-tex`، `scaffold`، `context-packet`، `lint`، `export-tex`) و ۵ دستورالعمل آماده در `Workflows/` تعریف می‌کند.
+تبدیل جزوهٔ کلاسی، کتاب مرجع دانشگاهی، بانک تست کنکور یا منبع المپیادی به صدها یادداشت اتمیک وب-بومی بدون الگوریتم دروازه‌دار به چهار شکست منجر می‌شود: سرایت خطای OCR، افتادگی یا انفجار فایل‌های پوچ، پوسیدگی کانتکست (`Context Rot`) و نشت خطاهای ریاضی. این سند الگوریتم ۸ مرحله‌ای را همراه با **ابزارهای خط فرمان `./scripts/garden`** (`ingest-tex`، `scaffold`، `context-packet`، `compile-labs`، `lint`، `export-tex`) و ۶ دستورالعمل آماده در `Workflows/` تعریف می‌کند.
 :::
 
 ---
@@ -72,8 +72,8 @@ flowchart TD
 | کانال ورودی | ابزار و پروتکل اثبات‌شده | الگوی قطعه |
 | :--- | :--- | :---: |
 | **۱. سورس LaTeX/XePersian (`.tex`)** | **۰ توکن با `./scripts/garden ingest-tex`:** `latexpand` $\to$ بازنویسی `\DeclareMathOperator`/`\let\Re\relax`/`\NewDocumentCommand` + شیم XePersian $\to$ کامپایل `tikz`/`tikzcd` به SVG با `xelatex -no-pdf` + `dvisvgm --currentcolor` $\to$ `Pandoc` + `math_kb.lua` (`dependency_graph.json`) $\to$ گیت سخت KaTeX | `[T01-B1]` |
-| **۲. PDF تایپ‌شده (دیجیتال)** | انگلیسی: `PaddleOCR-VL-1.6` یا `Docling 2.155+ --pipeline vlm --vlm-model granite_docling_v2_2b`؛ فارسی: `Marker v2.2` (`Surya 2.5`) یا `dots.mocr` (هرگز به لایهٔ متن خام XePersian PDF اعتماد نشود!) | `[P01-B1]` |
-| **۳. اسکن کتاب مرجع چاپی** | `OpenCV` Deskew + `docuwarp` + نرمال‌سازی نور `LAB` (بدون `Otsu` پیش‌فرض!) + `RTL XY-Cut` برای دوستونهٔ فارسی (۷۰۷) + `Chandra OCR 2`/`olmOCR 2` + دوخت مرزهای مبهم با `Flash-Lite` | `[P01-B1]` |
+| **۲. PDF تایپ‌شده (دیجیتال)** | انگلیسی: `pdftotext` (ممیزی/استخراج سریع متن دیجیتال)، `PaddleOCR-VL-1.6` یا `Docling 2.155+ --pipeline vlm --vlm-model granite_docling_v2_2b`؛ فارسی: `Marker v2.2` (`Surya 2.5`) یا `dots.mocr` (هرگز به لایهٔ متن خام XePersian PDF اعتماد نشود!) | `[P01-B1]` |
+| **۳. اسکن کتاب مرجع چاپی / DjVu** | برای فایل‌های `.djvu`: استخراج لایهٔ متن با `djvutxt` یا تبدیل صفحه‌به‌صفحه با `ddjvu` و سپس OCR. برای اسکن تصویری: `OpenCV` Deskew + `docuwarp` + نرمال‌سازی نور `LAB` (بدون `Otsu` پیش‌فرض!) + `RTL XY-Cut` برای دوستونهٔ فارسی (۷۰۷) + `Chandra OCR 2`/`olmOCR 2` + دوخت مرزهای مبهم با `Flash-Lite` | `[P01-B1]` |
 | **۴. اسکن دست‌نویس استاد / تخته** | `Gemini 3 Flash Batch` (`media_resolution=high`) با برچسب `[UNCLEAR]` + تشدید ~۲۰٪ صفحات سخت به `Gemini 3.1 Pro Batch` | `[P01-B1]` |
 | **۵. اسلاید یا ویدیو** | `faster-whisper` آفلاین + یکپارچه‌سازی با شمارهٔ اسلاید/زمان | `[S01-B1]` |
 
@@ -103,7 +103,7 @@ flowchart TD
 * **موج ۱:** `theory`، `axiom`، `symbol`، `bridge_prereq`، `concept`، `property` ← قفل `#definition`/`#axiom`/`#property`.
 * **موج ۲:** `assertion` ← قفل `#statement` و برچسب‌های `:hyp{#H1..#Hn}` و `:goal{#G}`.
 * **موج ۳:** `proof` (`:::::proof`/`::::step{uses=...}`/`:::warrant`)، `counterexample` (`ce_role: pivotal_bridging`)، `pitfall`.
-* **موج ۴:** `example` (`:::fade-step`)، `visual_lab` (GeoGebra / Mafs / JSXGraph + `:param` / `::::split`)، `algorithm`، `code_kernel`.
+* **موج ۴:** `example` (`:::fade-step`)، `visual_lab` (`MathPlot` / `Microlab` / `GeoGebra` + `:param` / `::::split` + `garden compile-labs`)، `algorithm`، `code_kernel`.
 * **موج ۵:** `problem` (`quiz` + `cbm`)، `hint_ladder` (`#tier-0..4`)، `solution`، `technique`، `problem_archetype`، `comparison`، `remark`.
 * **اصل Patch-Over-Scaffold:** ایجنت فایل داربست را مستقیم ویرایش می‌کند و فیلدهای قفل‌شدهٔ YAML را بازتولید نمی‌نماید.
 
@@ -117,10 +117,16 @@ flowchart TD
 
 * تولید درسنامهٔ روایی فصل (`BP-16` با ترتیب مثال پیش از دام، `:::quick-check`، `:cloze` و ترنسکلوژن `![[slug#id]]`)، برگهٔ جمع‌بندی شب امتحان (`BP-26` دوحالته با Blur-to-Recall)، و نهایی‌سازی **`course.yaml`**.
 
-### مرحلهٔ ۸: ممیزی خودکار (`garden lint`)، انتشار وب‌سایت و خروجی چاپ/LaTeX
+### مرحلهٔ ۸: دروازهٔ چهارلایهٔ کیفیت پیش از انتشار و پس از استقرار (4-Tier QA Gate)
 
-* اجرای `./scripts/garden lint <course-dir> --fix` (صفر خطا در Node AST، دایرکتیوها، `PRF-001`، KaTeX، ۶ زیرگراف DAG، `DEF-001/002`، Python/Notebook و `course.yaml`).
-* انتشار افزایشی بدون اتلاف داده روی وب‌سایت + تولید خروجی چاپی/PDF با Playwright / Typst یا `./scripts/garden export-tex <course-dir> --out <dir> --mode full|cheatsheet --compile`.
+هیچ به‌روزرسانی‌ای بدون عبور کامل از این ۴ لایهٔ تجربه‌آزموده روی محیط تولید منتشر نمی‌شود:
+
+1. **لایهٔ ۱ (ایستا و واحد):** `./scripts/garden lint <course-dir> --fix` (`0 errors`)، `pnpm tsc`، `pnpm test` و `.venv/bin/pytest -q`.
+2. **لایهٔ ۲ (کامپایلر واقعی آزمایشگاه‌ها):** `./scripts/garden compile-labs <course-dir> --no-cache --posters <dir>` (`0 errors, 0 warnings`) به‌همراه بازرسی چشمی پوسترهای PNG (رجوع به [[geogebra-lab-guide]]).
+3. **لایهٔ ۳ (ممیزی دوگانهٔ PDF):** `./scripts/garden export-tex <course-dir> --out <dir> --mode full|cheatsheet [--book <slug>] --compile` با کنترل دوگانه:
+   * **لاگ XeLaTeX:** `err=0, tcb=0, fh=0, hb>25=0, tofu=0`.
+   * **اسکن متنی `pdftotext` روی کل PDF:** صفر نشت `[[`/`]]`، `:::`/`:cloze`/`:param`/`:sidenote`، `is_constructive`/`#H1`/`#H2`/`bqa-*`، `§` وارونه، ریاضی خام ASCII (`K_alpha`/`{x_n}`) و `??` + نمونه‌بینی تصویری با `pdftoppm`.
+4. **لایهٔ ۴ (بازرسی زندهٔ مرورگر در چند نما):** اسکرین‌شات و ممیزی DOM با Playwright در `1920×1080` و `1440×900` در **هر دو تم روشن و تیره** (صفر خطای کنسول/صفحه، صفر سرریز اسلایدرها/دِک کنترل و نمایش صحیح تامبنیل‌های `/labs`) همراه با استقرار بدون اتلاف داده (رجوع به [[course-packaging-publishing-guide]]).
 
 ---
 
@@ -147,10 +153,10 @@ flowchart TD
 5. **کانتینرهای معنایی `:::` (صفر `>` و صفر `^id`):** رعایت قانون دونقطهٔ بیرونی > درونی (`:::::` > `::::` > `:::`) و شناسه‌های کانونی `{#definition}`، `{#statement}`، `{#property}`، `{#axiom}`، `{#problem}`، `{#algorithm}`، `{#counterexample}`، `{#pitfall}`.
 6. **برهان تعاملی بدون حشو:** در `BP-03` فرض‌ها با `:hyp[...]{#H1 ce="..."}` و حکم با `:goal[...]{#G}`؛ در `BP-04` گام‌ها با `::::step[...]{uses="H1,H2"}` و `:::warrant[...]` (صفر `UNUSED_HYPOTHESIS` و صفر جدول دستی تکراری).
 7. **تفکیک هوشمند و صفر متغیر آزاد:** تزریق صریح `standing_assumptions` فصل؛ حذف کامل بخش‌های اختیاریِ بی‌مصداق و حذف بخش دستی «پیوندهای مرتبط».
-8. **لحن کتاب درسی و `STY-001..007`:** روان، علمی و فعال؛ بدون دست‌تکان‌دادن اثباتی (`STY-001`) و بدون ارجاع خطی در اتم (`STY-002`).
+8. **لحن کتاب درسی، روان‌نویسی و صفر نشت متادیتا (`STY-001..007`):** نثر روان و فعال مطابق بخش ۵ و ۶ [[markdown-directives-typography-guide]]؛ بدون دست‌تکان‌دادن اثباتی (`STY-001`)، بدون ارجاع خطی در اتم (`STY-002`) و بدون نشت `is_constructive`/`#H1`/`:cloze`/`bqa-*` یا ریاضی خام ASCII در نثر و تیترها.
 9. **لاتک خالص KaTeX (`v0.19+`):** بدون ماکروی سفارشی؛ شکستن معادلات طولانی در `aligned`؛ ارقام فارسی در نثر و انگلیسی در ریاضی.
 10. **یادآوری فعال بومی:** `:cloze[...]` و `:::quick-check` در درسنامه و `BP-26`؛ `:::fade-step` در `BP-05`؛ بلوک `quiz` با `cbm: true` و `pitfall_uid` در `BP-08`؛ پله‌های `#tier-0..4` با `gate="reflective"` در `BP-11`.
-11. **ابزارهای بصری و آزمایشگاه‌ها:** انتخاب آزاد بهترین ابزار فنی (GeoGebra با `ggb_play_button: true` و `.lab.json`، `Mafs`، `JSXGraph`، `fletcher`، `Mermaid` بدون `style fill:#`، `python runnable` خودبسنده، `.ipynb` پیش‌اجراشده) همراه با `::::split` و `:param`.
+11. **ابزارهای بصری سه‌لایه و آزمایشگاه‌ها:** انتخاب بر پایهٔ [[mermaid-diagrams]] (`MathPlot` برای محور حقیقی/بازه‌ها/۲بعدی، `Microlab` برای ساختارهای گسسته، `GeoGebra` خودمیزبان با `language: "en"`، `showZoomButtons: false` و نسبت ۵:۳ برای هندسه/مختلط/۳بعدی، `Mermaid` با یونیکد تمیز و پوستر ۳۰۰ DPI) + عبور اجباری از `garden compile-labs --no-cache`.
 12. **ساختار دورهٔ واحد:** ثبت ترتیب و فصل‌ها در یک فایل `course.yaml` در ریشهٔ دوره.
 13. **تایپوگرافی `ISIRI 6219`:** نیم‌فاصلهٔ دقیق، گیومهٔ `«...»`، ویرگول `،` و نقطه‌ویرگول `؛` (قابل اطمینان با `garden lint --fix`).
 14. **تکمیل ۱۰۰٪:** صفر جای‌نگهدار `[...]` یا `\dots` در خروجی نهایی.

@@ -15,9 +15,19 @@ exclude:
   - "README.md"
   - "LICENSE"
 
+# اختیاری برای مخازن دوزبانه (درخت‌های متقارن en/ و fa/)
+# locales: ["fa", "en"]
+# default_locale: "fa"
+
 chapters:
   - id: "ch01-semigroups"
+    # اختیاری برای مخازن چندکتابی (فیلتر مستقل با garden export-tex --book <book_slug>)
+    # book_slug: "abstract-algebra"
+    # book_title_fa: "مبانی جبر مجرد و ماتریس‌ها"
+    # book_title_en: "Foundations of Abstract Algebra and Matrices"
+    # book_entry: "algebra-overview"
     title_fa: "فصل اول: نیم‌گروه‌ها و مونوئیدها"
+    # title_en: "Chapter 1: Semigroups and Monoids"
     handout: "ch01-semigroups-handout"
     cheatsheet: "ch01-semigroups-cheatsheet"
     atoms:

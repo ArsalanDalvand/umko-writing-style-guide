@@ -23,7 +23,7 @@ dok: 2
 authors:
   - "human:arsalan-dalvand"
 created: 2026-12-03T01:18:00Z
-updated: 2026-12-03T16:00:00Z
+updated: 2026-12-20T17:30:00Z
 rel_requires:
   - "notes-conversion-pipeline-roadmap"
 tags:
@@ -35,7 +35,7 @@ tags:
 :::abstract[جایگاه در الگوریتم ۸ مرحله‌ای و ابزار صفر-توکنی]
 این دستورالعمل **مراحل ۱ و ۲** از [[notes-conversion-pipeline-roadmap]] را اجرا می‌کند.
 * **کانال `.tex` (۰ توکن کامل):** مستقیماً `./scripts/garden ingest-tex ./book/main.tex --out ./course/_raw/ch01 --chapter 1` را اجرا کنید (کامپایل `tikz`/`tikzcd` به SVG با `currentColor`، تولید `dependency_graph.json` و گیت سخت KaTeX).
-* **کانال PDF دیجیتال / اسکن:** انگلیسی ← `PaddleOCR-VL-1.6` یا `Docling 2.155 --pipeline vlm --vlm-model granite_docling_v2_2b`؛ فارسی ← `Marker v2.2` / `dots.mocr`؛ اسکن دوستونه ← `OpenCV` + `docuwarp` + `LAB` (بدون `Otsu` پیش‌فرض) + `RTL XY-Cut` + `Chandra OCR 2`/`olmOCR 2`.
+* **کانال PDF دیجیتال / اسکن / DjVu:** انگلیسی ← `pdftotext` (متن دیجیتال)، `PaddleOCR-VL-1.6` یا `Docling 2.155 --pipeline vlm --vlm-model granite_docling_v2_2b`؛ فایل `.djvu` ← `djvutxt` یا `ddjvu` + OCR؛ فارسی ← `Marker v2.2` / `dots.mocr`؛ اسکن دوستونه ← `OpenCV` + `docuwarp` + `LAB` (بدون `Otsu` پیش‌فرض) + `RTL XY-Cut` + `Chandra OCR 2`/`olmOCR 2`.
 * **کانال دست‌نویس استاد:** `Gemini 3 Flash Batch` (`media_resolution=high`) و تشدید ~۲۰٪ صفحات سخت به `Gemini 3.1 Pro Batch`.
 :::
 
@@ -65,7 +65,7 @@ tags:
 - جدول کامل قرارداد نمادگذاری فصل (نماد، دستور خالص KaTeX، واژهٔ مصوب انجمن ریاضی، نگارش ممنوع).
 - قراردادهای تعریفی فعال فصل (`conv_nat`، `conv_ring`، `conv_compact`، `conv_matrix_action`، `conv_composition_order`) و فهرست **فرض‌های پنهان و سراسری فصل (`standing_assumptions`)**.
 - نرمال‌سازی حساس به مرز ریاضی: هرگز `NFKC` سراسری اجرا نکن؛ `U+200C` حفظ شود و ارقام فارسی درون `$...$` به لاتین برگردند.
-- فهرست اولیهٔ مفاهیم مشترک (`reuse_core`)، پیش‌نیازهای جاافتاده (`bridge_prereq`) و نامزدهای آزمایشگاه تعاملی (GeoGebra / Mafs / JSXGraph / `fletcher` / Pyodide / `quiz`).
+- فهرست اولیهٔ مفاهیم مشترک (`reuse_core`)، پیش‌نیازهای جاافتاده (`bridge_prereq`) و نامزدهای آزمایشگاه تعاملی (`MathPlot` / `Microlab` / `GeoGebra` / `fletcher` / Pyodide / `quiz`).
 ```
 
 ---

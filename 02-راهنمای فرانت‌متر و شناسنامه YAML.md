@@ -27,7 +27,7 @@ dok: 3
 authors:
   - "human:arsalan-dalvand"
 created: 2026-11-19T21:30:00Z
-updated: 2026-12-04T04:40:00Z
+updated: 2026-12-20T17:30:00Z
 rel_requires:
   - "atomic-principles"
 tags:
@@ -127,7 +127,7 @@ tags:
 
 | `kind` | شکل گره | `subtype`های مجاز | توضیح و مصادیق |
 | :--- | :---: | :--- | :--- |
-| `visual_lab` | دایره | `geogebra_2d`، `geogebra_3d`، `geogebra_cas`، `interactive_canvas` | آزمایشگاه ۲بعدی/۳بعدی/CAS جئوجبرا یا شبیه‌ساز تعاملی وب (`Mafs`/`JSXGraph`/Canvas) |
+| `visual_lab` | دایره | `geogebra_2d`، `geogebra_3d`، `geogebra_cas`، `interactive_canvas` | آزمایشگاه ۲بعدی/۳بعدی/CAS جئوجبرا یا شبیه‌ساز تعاملی وب (`MathPlot`/`Microlab`/`Mafs`/`JSXGraph`/Canvas) |
 | `algorithm` | دایره | `exact_symbolic`، `numerical_method`، `combinatorial_graph`، `optimization_randomized` | الگوریتم‌های جبری، عددی، گرافی و بهینه‌سازی |
 | `code_kernel` | مربع | `symbolic_cas`، `numerical_experiment`، `formal_snippet` | نوت‌بوک `.ipynb` یا هستهٔ کد `Python`/`SymPy`/`Lean 4` |
 
@@ -157,8 +157,8 @@ tags:
 * **ویژهٔ `kind: proof`:** `proof_methods` (الزامی، زیرمجموعه‌ای از ۱۷ راهبرد استاندارد: `direct`، `contradiction`، `contrapositive`، `induction`، `strong_induction`، `infinite_descent`، `extremal`، `invariance`، `pigeonhole`، `bijective`، `double_counting`، `probabilistic`، `generating_function`، `analytic`، `geometric`، `algebraic`، `topological`) و `is_constructive` (`true` | `false` | `null`).
 * **ویژهٔ `kind: problem`:** `spoiler_shield: true`، `answer_type` (`proof` | `find_and_prove` | `short_answer` | `calculation` | `mcq`)، `mohs` (مضرب ۵ از `0` تا `60`)، `contest`، `contest_year`، `contest_code`، `time_budget_min`؛ و برای `exam_mcq`: `exam_origin`، `correct_option` (`1..4` — قرنطینه‌شده در `spoiler_tier = 3`)، `shortcut_time_sec`.
 * **ویژهٔ `kind: visual_lab`:**
-  * `visual_engine`: `geogebra` | `mafs` | `jsxgraph` | `canvas` (انتخاب صرفاً بر پایهٔ بهترین تجربهٔ آموزشی و سرعت — رجوع به [[mermaid-diagrams]]).
-  * ویژهٔ GeoGebra: `ggb_app` (`graphing` | `geometry` | `3d` | `classic` | `suite`)، `ggb_asset`، `ggb_schema` (مسیر `.lab.json`)، `ggb_sha256`، `ggb_play_button: true`.
+  * `visual_engine`: `mathplot` | `geogebra` | `microlab` | `mafs` | `jsxgraph` | `canvas` (انتخاب بر پایهٔ معماری بصری سه‌لایه — رجوع به [[mermaid-diagrams]]).
+  * ویژهٔ GeoGebra: `ggb_app` (`geometry` پیش‌فرض ترسیم‌های ترکیبی ۲بعدی با منحنی و `Segment` | `3d` | `graphing` | `classic` | `suite`)، `ggb_asset`، `ggb_schema` (مسیر `.lab.json`)، `ggb_sha256`، `ggb_play_button: true`.
 * **ویژهٔ `kind: code_kernel`:** `kernel_lang` (`python` | `sage` | `julia` | `lean4` | `isabelle`) و `notebook_asset`.
 * **ویژهٔ پل‌های صوری و شناسه‌های بیرونی:** `formal_system` (`lean4` | `isabelle` | `rocq`)، `formal_decls`، `formal_status` (`none` | `recorded` | `checked` | `reviewed` | `mathlibok`)، `alignment_fidelity` (`exact` | `stronger` | `weaker` | `partial` — مراقب Junk Values در Mathlib باشید!) و `ext_proofwiki`، `ext_nlab`، `ext_wikidata`، `ext_stacks`، `ext_oeis`، `ext_pibase`، `ext_aops`.
 
