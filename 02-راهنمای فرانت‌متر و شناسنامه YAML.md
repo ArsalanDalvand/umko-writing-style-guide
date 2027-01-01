@@ -137,7 +137,7 @@ tags:
 | :--- | :---: | :--- | :--- |
 | `collection` | هشت‌ضلعی | `chapter_handout`، `problem_set`، `roadmap`، `index_hub` | درسنامهٔ فصل، برگهٔ جمع‌بندی/تمرین، نقشهٔ مسیر و صفحهٔ کانونی |
 | `comparison` | دایره | `concept_matrix`، `method_tradeoff` | ماتریس مقایسهٔ مفاهیم یا راهبردهای حل |
-| `remark` | دایره | `intuition`، `historical`، `open_commentary` | جستار شهودی، یادداشت تاریخی و حاشیهٔ تفسیری |
+| `remark` | دایره | `intuition`، `historical`، `open_commentary`، `preface`، `methodology` | جستار شهودی، یادداشت تاریخی، حاشیهٔ تفسیری، پیش‌گفتار و راهنما، منابع و روش‌شناسی |
 
 ---
 
